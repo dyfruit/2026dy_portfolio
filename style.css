@@ -404,11 +404,14 @@ button {
 }
 
 .modal-info-toggle {
-  display: none;
-  padding: 4px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
   background: #141414;
   color: #ffffff;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .modal-nav-btn,
@@ -426,16 +429,21 @@ button {
 }
 /* ★ 상단 고정 다크 개요 헤더 */
 .modal-info-header {
+  display: none;
   padding: 28px 40px;
   background: #141414;
   color: #ffffff;
-  display: grid;
   grid-template-columns: 340px 1fr;
   gap: 48px;
   flex-shrink: 0;
   border-bottom: 1px solid #262626;
+  max-height: 52vh;
+  overflow-y: auto;
 }
 
+.modal-info-header.is-expanded {
+  display: grid;
+}
 .info-left-col {
   display: flex;
   flex-direction: column;
@@ -645,13 +653,11 @@ button {
     display: inline-block;
   }
 
-  .modal-info-header {
-    display: none;
+.modal-info-header {
     grid-template-columns: 1fr;
     padding: 20px 18px;
     gap: 18px;
     max-height: 55vh;
-    overflow-y: auto;
   }
 
   .modal-info-header.is-expanded {
