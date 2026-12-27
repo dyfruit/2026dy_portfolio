@@ -1,7 +1,4 @@
-/**
- * 포트폴리오 프로젝트 데이터 (총 8개)
- * 추후 그누보드 연동 시 이 배열 부분을 PHP 게시판 출력 데이터로 교체하면 그대로 작동합니다.
- */
+
 const projects = [
   {
     id: 1,
@@ -160,6 +157,7 @@ const modalIndexEl = document.getElementById('modalIndex');
 const modalTitleEl = document.getElementById('modalTitle');
 const modalSubEl = document.getElementById('modalSub');
 const modalInfoHeader = document.getElementById('modalInfoHeader');
+const modalInfoToggle = document.getElementById('modalInfoToggle');
 const modalDetailImg = document.getElementById('modalDetailImg');
 const modalBody = document.getElementById('modalBody');
 
@@ -311,6 +309,15 @@ window.addEventListener('keydown', (e) => {
 
 window.addEventListener('resize', () => updateSlider(false));
 
+// 프로젝트 설명(INFO) 열기/닫기 상태 동기화
+function setModalInfoExpanded(expanded) {
+  modalInfoHeader.classList.toggle('is-expanded', expanded);
+  if (modalInfoToggle) {
+    modalInfoToggle.textContent = expanded ? 'INFO ▲' : 'INFO ▼';
+    modalInfoToggle.setAttribute('aria-expanded', String(expanded));
+  }
+}
+
 // 4. 상세 모달 팝업 열기 / 닫기 (상단 고정 다크 개요 헤더 렌더링)
 function openProjectModal(index) {
   modalCurrentIndex = index;
@@ -339,6 +346,9 @@ function openProjectModal(index) {
     </div>
   `;
 
+  // 클릭/전환 시 항상 펼쳐진 상태로 시작
+  setModalInfoExpanded(true);
+
   modalDetailImg.src = item.detail;
   modalDetailImg.alt = `${item.title} 상세 시안`;
   modalDetailImg.onerror = function () {
@@ -346,6 +356,7 @@ function openProjectModal(index) {
     this.src = getFallbackSvg(`${item.title} 상세 시안 이미지 (images/detail_0${index + 1}.jpg)`, true);
   };
 
+  modalInfoHeader.scrollTop = 0;
   modalBody.scrollTop = 0;
   projectModal.classList.add('is-open');
   projectModal.setAttribute('aria-hidden', 'false');
@@ -411,20 +422,13 @@ document.getElementById('logoBtn').addEventListener('click', (e) => {
   goToSlide(0);
 });
 
-
-// 모바일 프로젝트 설명(INFO) 열기/닫기 토글
-const modalInfoToggle = document.getElementById('modalInfoToggle');
+// PC/모바일 공통 프로젝트 설명(INFO) 열기/닫기 토글
 if (modalInfoToggle) {
   modalInfoToggle.addEventListener('click', () => {
-    const isExpanded = modalInfoHeader.classList.toggle('is-expanded');
-    modalInfoToggle.textContent = isExpanded ? 'INFO ▲' : 'INFO ▼';
-    modalInfoToggle.setAttribute('aria-expanded', String(isExpanded));
+    const isExpanded = !modalInfoHeader.classList.contains('is-expanded');
+    setModalInfoExpanded(isExpanded);
   });
 }
-modalInfoHeader.classList.remove('is-expanded');
-  if (modalInfoToggle) {
-    modalInfoToggle.textContent = 'INFO ▼';
-    modalInfoToggle.setAttribute('aria-expanded', 'false');
-  }
+
 // 실행
 initPortfolio();
